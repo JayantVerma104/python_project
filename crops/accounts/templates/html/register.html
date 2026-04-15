@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Farmers Friend</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Translate -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,bn,te,mr,ta,pa,gu,kn,ml',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <style>
+        /* Suppress Google Translate banner */
+        .goog-te-banner-frame, .skiptranslate, #goog-gt-tt { display: none !important; }
+        body { top: 0 !important; }
+        #google_translate_element { display: none !important; }
+        :root {
+            --accent: #36c97e;
+            --accent-glow: rgba(54,201,126,0.2);
+            --bg: #0f1a14;
+            --text: #e8f5ee;
+            --text-muted: #8aad97;
+            --border: rgba(54,201,126,0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg);
+            color: var(--text);
+            padding-top: 45px; /* space for fixed lang bar */
+        }
+
+        /* ---- LEFT PANEL ---- */
+        .auth-left {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 60px 64px;
+            background: linear-gradient(135deg, #0d2317 0%, #1a6b3c 60%, #114d2a 100%);
+        }
+
+        .auth-left::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 10% 20%, rgba(54,201,126,0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(26,107,60,0.3) 0%, transparent 50%);
+        }
+
+        .auth-left-content { position: relative; z-index: 1; }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+        .auth-logo-dot {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(54,201,126,0.2); border: 2px solid var(--accent);
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+        }
+        .auth-logo-text { font-size: 1rem; font-weight: 800; color: #fff; letter-spacing: 2px; text-transform: uppercase; }
+
+        .auth-tagline { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; line-height: 1.2; color: #fff; margin-bottom: 20px; }
+        .auth-tagline span {
+            background: linear-gradient(135deg, #36c97e, #7fffbb);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .auth-sub { font-size: 0.95rem; color: rgba(255,255,255,0.65); line-height: 1.7; max-width: 380px; margin-bottom: 48px; }
+
+        .auth-features { display: flex; flex-direction: column; gap: 14px; }
+        .auth-feature { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; color: rgba(255,255,255,0.8); }
+        .auth-feature-icon {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: rgba(54,201,126,0.15); border: 1px solid rgba(54,201,126,0.3);
+            display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+        }
+
+        /* ---- RIGHT PANEL ---- */
+        .auth-right {
+            display: flex; align-items: center; justify-content: center;
+            padding: 60px 40px; background: #0f1a14; overflow-y: auto;
+        }
+
+        .auth-card { width: 100%; max-width: 420px; animation: fadeUp 0.5s ease both; }
+        .auth-card h2 { font-size: 1.8rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+        .auth-card .auth-greet { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 28px; }
+
+        /* Style Django form fields */
+        .auth-card form p { margin-bottom: 16px; }
+        .auth-card form label {
+            display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 7px;
+        }
+        .auth-card form input[type="text"],
+        .auth-card form input[type="password"],
+        .auth-card form input[type="email"] {
+            width: 100%; padding: 13px 16px;
+            background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+            border-radius: 10px; color: var(--text);
+            font-family: 'Inter', sans-serif; font-size: 0.95rem; outline: none; transition: all 0.25s ease;
+        }
+        .auth-card form input:focus {
+            border-color: var(--accent);
+            background: rgba(54,201,126,0.05);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .auth-card form input::placeholder { color: #3d5e47; }
+        .auth-card form .helptext {
+            display: block; font-size: 0.75rem; color: #4d6b57; margin-top: 5px; line-height: 1.5;
+        }
+        ul.errorlist {
+            list-style: none;
+            background: rgba(239,68,68,0.08);
+            border: 1px solid rgba(239,68,68,0.2);
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-top: 5px;
+        }
+        ul.errorlist li { font-size: 0.82rem; color: #fca5a5; }
+
+        .auth-btn {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #2d8f5a, #36c97e);
+            color: #fff; border: none; border-radius: 10px;
+            font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700;
+            cursor: pointer; margin-top: 8px; transition: all 0.25s ease;
+            box-shadow: 0 4px 20px rgba(54,201,126,0.3);
+        }
+        .auth-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(54,201,126,0.45); }
+
+        .auth-footer-link { text-align: center; margin-top: 24px; font-size: 0.88rem; color: var(--text-muted); }
+        .auth-footer-link a { color: var(--accent); text-decoration: none; font-weight: 600; transition: opacity 0.2s; }
+        .auth-footer-link a:hover { opacity: 0.75; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+    body { grid-template-columns: 1fr; }
+    .auth-left { display: none; }
+    .auth-right {
+        padding: 48px 24px;
+        background: var(--bg);
+        min-height: 100vh;
+        align-items: flex-start;
+        padding-top: 60px;
+    }
+    .auth-card { max-width: 100%; }
+}
+
+@media (max-width: 400px) {
+    .auth-right { padding: 40px 16px; }
+    .auth-card h2 { font-size: 1.5rem; }
+    .auth-btn { padding: 13px; }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Hidden Google Translate element -->
+    <div id="google_translate_element" style="display:none"></div>
+
+    <!-- Language Bar -->
+    <div style="
+        position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+        background: rgba(10,18,13,0.95); backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(54,201,126,0.15);
+        padding: 8px 24px;
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; flex-wrap: wrap;
+    ">
+        <span style="font-size:0.78rem; font-weight:700; color:#8aad97; text-transform:uppercase; letter-spacing:1px;">🌐 Language</span>
+        <div id="authLangBar" style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="auth-lang-btn active" data-lang="en" onclick="setAuthLang('en','English')">🇬🇧 English</button>
+            <button class="auth-lang-btn" data-lang="hi" onclick="setAuthLang('hi','हिंदी')">🇮🇳 हिंदी</button>
+            <button class="auth-lang-btn" data-lang="bn" onclick="setAuthLang('bn','বাংলা')">🇧🇩 বাংলা</button>
+            <button class="auth-lang-btn" data-lang="te" onclick="setAuthLang('te','తెలుగు')">🌾 తెలుగు</button>
+            <button class="auth-lang-btn" data-lang="mr" onclick="setAuthLang('mr','मराठी')">🌿 मराठी</button>
+            <button class="auth-lang-btn" data-lang="ta" onclick="setAuthLang('ta','தமிழ்')">🌻 தமிழ்</button>
+            <button class="auth-lang-btn" data-lang="pa" onclick="setAuthLang('pa','ਪੰਜਾਬੀ')">🌾 ਪੰਜਾਬੀ</button>
+            <button class="auth-lang-btn" data-lang="gu" onclick="setAuthLang('gu','ગુજરાતી')">🏵️ ગુજ.</button>
+            <button class="auth-lang-btn" data-lang="kn" onclick="setAuthLang('kn','ಕನ್ನಡ')">🌱 ಕನ್ನಡ</button>
+            <button class="auth-lang-btn" data-lang="ml" onclick="setAuthLang('ml','മലയാളം')">🌴 മലയ.</button>
+        </div>
+    </div>
+    <style>
+        .auth-lang-btn {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(54,201,126,0.15);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            color: #8aad97;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .auth-lang-btn:hover, .auth-lang-btn.active {
+            background: rgba(54,201,126,0.12);
+            border-color: rgba(54,201,126,0.35);
+            color: #36c97e;
+        }
+    </style>
+
+    <!-- LEFT BRANDING PANEL -->
+    <div class="auth-left">
+        <div class="auth-left-content">
+            <div class="auth-logo">
+                <div class="auth-logo-dot">🌱</div>
+                <span class="auth-logo-text">Farmers Friend</span>
+            </div>
+            <h1 class="auth-tagline">
+                Join Thousands<br>
+                of <span>Smart Farmers</span>
+            </h1>
+            <p class="auth-sub">
+                Create your free account to access AI-powered crop recommendations, fertilizer guidance, market price predictions, and live weather data.
+            </p>
+            <div class="auth-features">
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">🌾</div>
+                    AI-Powered Crop Recommendations
+                </div>
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">💊</div>
+                    Smart Fertilizer Guidance
+                </div>
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">📈</div>
+                    Real-Time Price Prediction
+                </div>
+                <div class="auth-feature">
+                    <div class="auth-feature-icon">🌤️</div>
+                    Live 6-Day Weather Forecast
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT REGISTER FORM -->
+    <div class="auth-right">
+        <div class="auth-card">
+            <h2>Create Account ✨</h2>
+            <p class="auth-greet">Fill in the details below to get started</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="auth-btn">Create Account →</button>
+            </form>
+
+            <div class="auth-footer-link">
+                Already have an account? <a href="{% url 'login' %}">Login here</a>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+// Restore active language button state
+const savedLang = localStorage.getItem('ff_lang') || 'en';
+document.querySelectorAll('.auth-lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === savedLang);
+});
+
+function setAuthLang(lang, label) {
+    localStorage.setItem('ff_lang', lang);
+    localStorage.setItem('ff_lang_label', label);
+    document.cookie = 'googtrans=/en/' + lang + '; path=/; domain=' + location.hostname;
+    location.reload();
+}
+
+// Apply saved translation if not English
+if (savedLang && savedLang !== 'en') {
+    document.cookie = 'googtrans=/en/' + savedLang + '; path=/; domain=' + location.hostname;
+}
+</script>
+</body>
+</html>

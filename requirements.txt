@@ -1,0 +1,8 @@
+Django==5.2.4
+pandas==3.0.2
+numpy==2.4.4
+scikit-learn==1.7.2
+joblib==1.5.3
+catboost==1.2.10
+requests==2.33.1
+matplotlib==3.10.8

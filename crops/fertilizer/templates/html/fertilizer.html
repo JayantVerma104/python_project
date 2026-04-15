@@ -1,0 +1,310 @@
+{% extends 'base.html' %}
+{% block title %}Fertilizer Recommendation — Farmers Friend{% endblock %}
+
+{% block content %}
+<style>
+.fert-wrapper {
+    min-height: calc(100vh - 72px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 32px;
+    padding: 60px 6%;
+}
+
+.fert-form-card {
+    flex: 0 0 480px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(54,201,126,0.15);
+    border-radius: 24px;
+    padding: 40px 36px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: fadeUp 0.5s ease both;
+}
+
+.fert-form-card h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #e8f5ee;
+    margin-bottom: 6px;
+}
+
+.fert-form-card .subtitle {
+    font-size: 0.88rem;
+    color: #8aad97;
+    margin-bottom: 28px;
+}
+
+.field-group {
+    margin-bottom: 14px;
+}
+
+.field-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #8aad97;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.fert-input, .fert-select {
+    width: 100%;
+    padding: 11px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(54,201,126,0.18);
+    border-radius: 10px;
+    color: #e8f5ee;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.93rem;
+    outline: none;
+    transition: all 0.25s ease;
+    -webkit-appearance: none;
+}
+
+.fert-input:focus, .fert-select:focus {
+    border-color: #36c97e;
+    background: rgba(54,201,126,0.07);
+    box-shadow: 0 0 0 3px rgba(54,201,126,0.15);
+}
+
+.fert-input::placeholder { color: #4d6b57; }
+
+.fert-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2336c97e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-color: rgba(255,255,255,0.05);
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.fert-select option {
+    background: #1a2e22;
+    color: #e8f5ee;
+}
+
+/* ---- RESULT ---- */
+.fert-result-card {
+    flex: 1;
+    min-width: 280px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(54,201,126,0.12);
+    border-radius: 24px;
+    padding: 40px 36px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 300px;
+    animation: fadeUp 0.5s 0.1s ease both;
+}
+
+.fert-result-card h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #8aad97;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 32px;
+}
+
+.result-empty {
+    text-align: center;
+    padding: 20px;
+}
+
+.result-empty svg {
+    width: 56px;
+    height: 56px;
+    color: #2d5c3e;
+    margin-bottom: 14px;
+}
+
+.result-empty p {
+    color: #8aad97;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.result-display {
+    animation: fadeUp 0.5s ease both;
+}
+
+.result-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #8aad97;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.result-fertilizer {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #36c97e, #7fffbb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.result-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(54,201,126,0.1);
+    border: 1px solid rgba(54,201,126,0.25);
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-size: 0.88rem;
+    color: #36c97e;
+    font-weight: 600;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 860px) {
+    .fert-wrapper { flex-direction: column; align-items: stretch; padding: 40px 5%; gap: 20px; }
+    .fert-form-card { flex: auto; }
+    .fert-result-card { min-height: 160px; }
+}
+
+@media (max-width: 540px) {
+    .fert-wrapper { padding: 28px 4%; }
+    .fert-form-card { padding: 28px 18px; }
+    .fert-result-card { padding: 28px 18px; }
+    .result-fertilizer { font-size: 1.7rem; }
+    .field-group { margin-bottom: 12px; }
+}
+</style>
+
+<div class="fert-wrapper">
+
+    <!-- FORM CARD -->
+    <div class="fert-form-card">
+        <div class="ff-section-tag">⚗️ Fertilizer Analysis</div>
+        <h2>Enter Crop Nutrient Values</h2>
+        <p class="subtitle">We'll recommend the best fertilizer for your soil and crop.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="field-group">
+                <label>Nitrogen (N)</label>
+                <input class="fert-input" type="number" name="Nitrogen" step="0.1" placeholder="e.g. 30">
+            </div>
+            <div class="field-group">
+                <label>Phosphorus (P)</label>
+                <input class="fert-input" type="number" name="Phosphorous" step="0.1" placeholder="e.g. 20">
+            </div>
+            <div class="field-group">
+                <label>Potassium (K)</label>
+                <input class="fert-input" type="number" name="Potassium" step="0.1" placeholder="e.g. 15">
+            </div>
+            <div class="field-group">
+                <label>pH Value</label>
+                <input class="fert-input" type="number" name="Ph" step="0.1" placeholder="e.g. 6.5">
+            </div>
+            <div class="field-group">
+                <label>Temperature (°C)</label>
+                <input class="fert-input" type="number" name="Temperature" step="0.1" placeholder="e.g. 25.0">
+            </div>
+            <div class="field-group">
+                <label>Humidity (%)</label>
+                <input class="fert-input" type="number" name="Humidity" step="0.1" placeholder="e.g. 70">
+            </div>
+            <div class="field-group">
+                <label>Moisture (%)</label>
+                <input class="fert-input" type="number" name="Moisture" step="0.1" placeholder="e.g. 50">
+            </div>
+
+            <div class="field-group">
+                <label>Soil Type</label>
+                <select class="fert-select" name="soil_type" required>
+                    <option value="">— Select Soil Type —</option>
+                    <option value="Loam">Loam</option>
+                    <option value="Sandy Loam">Sandy Loam</option>
+                    <option value="Silt Loam">Silt Loam</option>
+                    <option value="Clay Loam">Clay Loam</option>
+                    <option value="Sandy">Sandy</option>
+                    <option value="Clay">Clay</option>
+                    <option value="Loamy Sand">Loamy Sand</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label>Crop Type</label>
+                <select class="fert-select" name="crop_type" required>
+                    <option value="">— Select Crop Type —</option>
+                    <option value="Pigeonpea">Pigeonpea</option>
+                    <option value="Barley">Barley</option>
+                    <option value="Onion">Onion</option>
+                    <option value="Sesame">Sesame</option>
+                    <option value="Banana">Banana</option>
+                    <option value="Mango">Mango</option>
+                    <option value="Sunflower">Sunflower</option>
+                    <option value="Jute">Jute</option>
+                    <option value="Soybean">Soybean</option>
+                    <option value="Maize">Maize</option>
+                    <option value="Chilli">Chilli</option>
+                    <option value="Citrus">Citrus</option>
+                    <option value="Brinjal">Brinjal</option>
+                    <option value="Okra">Okra</option>
+                    <option value="Potato">Potato</option>
+                    <option value="Chickpea">Chickpea</option>
+                    <option value="Tobacco">Tobacco</option>
+                    <option value="Cotton">Cotton</option>
+                    <option value="Green Gram">Green Gram</option>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Lentil">Lentil</option>
+                    <option value="Mustard">Mustard</option>
+                    <option value="Groundnut">Groundnut</option>
+                    <option value="Black Gram">Black Gram</option>
+                    <option value="Rice">Rice</option>
+                    <option value="Grapes">Grapes</option>
+                    <option value="Sugarcane">Sugarcane</option>
+                    <option value="Sorghum">Sorghum</option>
+                    <option value="Tomato">Tomato</option>
+                    <option value="Cabbage">Cabbage</option>
+                    <option value="Cauliflower">Cauliflower</option>
+                </select>
+            </div>
+
+            <button type="submit" class="ff-btn" style="width:100%; margin-top:10px; justify-content:center;">
+                💊 Predict Fertilizer
+            </button>
+        </form>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div class="fert-result-card">
+        <h2>Prediction Output</h2>
+
+        {% if prediction %}
+            <div class="result-display">
+                <div class="result-label">Recommended Fertilizer</div>
+                <div class="result-fertilizer">{{ prediction }}</div>
+                <div class="result-pill">✅ AI Recommendation Ready</div>
+            </div>
+        {% else %}
+            <div class="result-empty">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                </svg>
+                <p>Fill in all the values above and click <strong>Predict Fertilizer</strong> to get your recommendation.</p>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
